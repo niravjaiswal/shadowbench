@@ -8,6 +8,8 @@ compared on accuracy, agreement with the reference model, format compliance, cos
 latency, with significance tests and a per-model verdict you can export as a router
 config.
 
+![ShadowBench overview: the latest run's same-prompt vs shadow-prompt accuracy per model](docs/screenshots/01-home.png)
+
 ```
 canonical prompt (tuned on reference model)
         │
@@ -19,6 +21,30 @@ canonical prompt (tuned on reference model)
         │          └── shadow prompt C' ──► C_shadow┘
         └── …                                        ► verdict per model → router config
 ```
+
+## Screenshots
+
+All numbers shown come from the built-in simulator (labeled *Simulated* in the app), not real model calls.
+
+**Run overview.** Headline metrics, a plain-English readout, same → shadow accuracy per model, cost vs quality, and per-model verdicts with McNemar tests.
+
+![Run overview](docs/screenshots/02-run-overview.png)
+
+**Shadow Studio.** Each model's rewritten prompt next to the canonical one, with the transforms applied and full version history.
+
+![Shadow Studio](docs/screenshots/03-shadow-studio.png)
+
+**Agreement.** How often each pair of models gives the same answer, before and after shadow prompts.
+
+![Pairwise agreement heatmaps](docs/screenshots/04-agreement.png)
+
+**Router config.** The per-model prompt map to ship, plus a drop-in TypeScript lookup.
+
+![Router config export](docs/screenshots/05-router-config.png)
+
+**Dark theme.**
+
+![Overview in dark theme](docs/screenshots/06-home-dark.png)
 
 ## Quickstart
 
