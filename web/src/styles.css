@@ -150,242 +150,246 @@ select {
   outline-offset: 2px;
 }
 
-/* ---------------------------------------------------------------- type */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  line-height: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.eyebrow button,
-.table thead button {
-  text-transform: inherit;
-  letter-spacing: inherit;
-  font: inherit;
-}
-b,
-strong {
-  font-weight: 550;
-}
-.display {
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-}
-.axis-title {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.link {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.15s;
-}
-.link:hover {
-  text-decoration-color: currentColor;
+/* Component classes live in a layer so Tailwind utilities (text-fg, text-right…) can override them. */
+@layer components {
+  /* ---------------------------------------------------------------- type */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow button,
+  .table thead button {
+    text-transform: inherit;
+    letter-spacing: inherit;
+    font: inherit;
+  }
+  b,
+  strong {
+    font-weight: 550;
+  }
+  .display {
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .axis-title {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .link {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* ---------------------------------------------------------------- motifs */
+  /* Corner-tick frame: four L-shaped ticks at the corners of a panel. */
+  .frame {
+    position: relative;
+    --tick: 9px;
+    --tick-c: var(--fg);
+  }
+  .frame::before,
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--tick-c), var(--tick-c)) top left / var(--tick) 1px,
+      linear-gradient(var(--tick-c), var(--tick-c)) top left / 1px var(--tick),
+      linear-gradient(var(--tick-c), var(--tick-c)) top right / var(--tick) 1px,
+      linear-gradient(var(--tick-c), var(--tick-c)) top right / 1px var(--tick);
+    background-repeat: no-repeat;
+  }
+  .frame::after {
+    background:
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom left / var(--tick) 1px,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom left / 1px var(--tick),
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom right / var(--tick) 1px,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom right / 1px var(--tick);
+    background-repeat: no-repeat;
+  }
+
+  /* Stipple: dotted texture for de-emphasised fills and the hero. */
+  .stipple {
+    background-image: radial-gradient(color-mix(in srgb, var(--fg) 22%, transparent) 0.8px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  .stipple-term {
+    background-image: radial-gradient(rgba(244, 242, 240, 0.55) 0.8px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .stripes {
+    background-image: repeating-linear-gradient(45deg, transparent 0 5px, color-mix(in srgb, var(--fg) 7%, transparent) 5px 6px);
+  }
+
+  /* Hero: soft sky gradient with a dashed diagonal grid. */
+  .hero {
+    background: var(--hero);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(90deg, var(--hero-grid) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(0deg, var(--hero-grid) 0 1px, transparent 1px 64px);
+    mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(135deg, transparent 0 22px, var(--hero-grid) 22px 23px);
+    mask-image: radial-gradient(ellipse 60% 70% at 85% 30%, black, transparent 70%);
+    opacity: 0.8;
+  }
+
+  /* Ticker: black mono strip. */
+  .ticker {
+    background: #0c0a08;
+    color: #f4f2f0;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  [data-theme="dark"] .ticker {
+    background: var(--solar);
+    color: #0c0a08;
+  }
+
+  /* Terminal: near-black panel for config and snippets, in both themes. */
+  .terminal {
+    background: var(--term-bg);
+    color: var(--term-fg);
+    border: 1px solid var(--term-line);
+    font-family: var(--font-mono);
+  }
+  .terminal .t-muted {
+    color: var(--term-muted);
+  }
+  .terminal .t-key {
+    color: #9db8ec;
+  }
+  .terminal .t-str {
+    color: #e4f222;
+  }
+
+  /* Highlighter: chartreuse fill behind ink text. */
+  .hl {
+    background: var(--solar);
+    color: var(--on-solar);
+  }
+
+
+  /* Numbered steps: 01, 02… in mono with hairline separators. */
+  .setup-steps {
+    counter-reset: step;
+  }
+  .setup-steps > li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .setup-steps > li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--faint);
+    padding-top: 3px;
+  }
+
+  /* Hairline data table. */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  :where(.table thead th) {
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  :where(.table tbody td) {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  :where(.table tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+  :where(.table tbody tr:hover td) {
+    background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  }
+
+  /* ---------------------------------------------------------------- prompt text */
+  .prompt-text {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .tok-var {
+    background: var(--var-bg);
+    color: var(--var-fg);
+    font-weight: 500;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .tok-tag {
+    color: var(--tag);
+  }
+  .tok-head {
+    color: var(--fg);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+  }
+  .diff-add {
+    background: var(--diff-add);
+    border-radius: 2px;
+  }
+  .diff-del {
+    background: var(--diff-del);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in srgb, var(--bad) 60%, transparent);
+    border-radius: 2px;
+  }
 }
 
-/* ---------------------------------------------------------------- motifs */
-/* Corner-tick frame: four L-shaped ticks at the corners of a panel. */
-.frame {
-  position: relative;
-  --tick: 9px;
-  --tick-c: var(--fg);
-}
-.frame::before,
-.frame::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--tick-c), var(--tick-c)) top left / var(--tick) 1px,
-    linear-gradient(var(--tick-c), var(--tick-c)) top left / 1px var(--tick),
-    linear-gradient(var(--tick-c), var(--tick-c)) top right / var(--tick) 1px,
-    linear-gradient(var(--tick-c), var(--tick-c)) top right / 1px var(--tick);
-  background-repeat: no-repeat;
-}
-.frame::after {
-  background:
-    linear-gradient(var(--tick-c), var(--tick-c)) bottom left / var(--tick) 1px,
-    linear-gradient(var(--tick-c), var(--tick-c)) bottom left / 1px var(--tick),
-    linear-gradient(var(--tick-c), var(--tick-c)) bottom right / var(--tick) 1px,
-    linear-gradient(var(--tick-c), var(--tick-c)) bottom right / 1px var(--tick);
-  background-repeat: no-repeat;
-}
-
-/* Stipple: dotted texture for de-emphasised fills and the hero. */
-.stipple {
-  background-image: radial-gradient(color-mix(in srgb, var(--fg) 22%, transparent) 0.8px, transparent 1px);
-  background-size: 4px 4px;
-}
-.stipple-term {
-  background-image: radial-gradient(rgba(244, 242, 240, 0.55) 0.8px, transparent 1px);
-  background-size: 3px 3px;
-}
-.stripes {
-  background-image: repeating-linear-gradient(45deg, transparent 0 5px, color-mix(in srgb, var(--fg) 7%, transparent) 5px 6px);
-}
-
-/* Hero: soft sky gradient with a dashed diagonal grid. */
-.hero {
-  background: var(--hero);
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    repeating-linear-gradient(90deg, var(--hero-grid) 0 1px, transparent 1px 64px),
-    repeating-linear-gradient(0deg, var(--hero-grid) 0 1px, transparent 1px 64px);
-  mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(135deg, transparent 0 22px, var(--hero-grid) 22px 23px);
-  mask-image: radial-gradient(ellipse 60% 70% at 85% 30%, black, transparent 70%);
-  opacity: 0.8;
-}
-
-/* Ticker: black mono strip. */
-.ticker {
-  background: #0c0a08;
-  color: #f4f2f0;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-[data-theme="dark"] .ticker {
-  background: var(--solar);
-  color: #0c0a08;
-}
-
-/* Terminal: near-black panel for config and snippets, in both themes. */
-.terminal {
-  background: var(--term-bg);
-  color: var(--term-fg);
-  border: 1px solid var(--term-line);
-  font-family: var(--font-mono);
-}
-.terminal .t-muted {
-  color: var(--term-muted);
-}
-.terminal .t-key {
-  color: #9db8ec;
-}
-.terminal .t-str {
-  color: #e4f222;
-}
-
-/* Highlighter: chartreuse fill behind ink text. */
-.hl {
-  background: var(--solar);
-  color: var(--on-solar);
-}
-
-/* Stats joined by hairlines (gap-px over a line-colored grid). */
+/* Stats joined by hairlines (gap-px over a line-colored grid). Unlayered so it beats the cards' own border utilities. */
 .stat-grid > * {
   border: 0;
-}
-
-/* Numbered steps: 01, 02… in mono with hairline separators. */
-.setup-steps {
-  counter-reset: step;
-}
-.setup-steps > li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-}
-.setup-steps > li::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--faint);
-  padding-top: 3px;
-}
-
-/* Hairline data table. */
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-:where(.table thead th) {
-  background: var(--surface-2);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: left;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-}
-:where(.table tbody td) {
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--line);
-}
-:where(.table tbody tr:last-child td) {
-  border-bottom: 0;
-}
-:where(.table tbody tr:hover td) {
-  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
-}
-
-/* ---------------------------------------------------------------- prompt text */
-.prompt-text {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.65;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.tok-var {
-  background: var(--var-bg);
-  color: var(--var-fg);
-  font-weight: 500;
-  padding: 0 2px;
-  border-radius: 2px;
-}
-.tok-tag {
-  color: var(--tag);
-}
-.tok-head {
-  color: var(--fg);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
-}
-.diff-add {
-  background: var(--diff-add);
-  border-radius: 2px;
-}
-.diff-del {
-  background: var(--diff-del);
-  text-decoration: line-through;
-  text-decoration-color: color-mix(in srgb, var(--bad) 60%, transparent);
-  border-radius: 2px;
 }
 
 /* ---------------------------------------------------------------- motion */

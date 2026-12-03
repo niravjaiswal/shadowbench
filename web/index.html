@@ -6,7 +6,7 @@
     <title>ShadowBench — shadow prompt evals</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c0a08'/><rect x='7' y='9' width='12' height='14' fill='%23e4f222'/><rect x='13' y='9' width='12' height='14' fill='none' stroke='%23f4f2f0' stroke-width='1.5'/></svg>" />
     <script>
-      try { const t = localStorage.getItem('sb-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+      try { const q = new URLSearchParams(location.search).get('theme'); const t = q === 'dark' || q === 'light' ? q : localStorage.getItem('sb-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
     </script>
   </head>
   <body>
